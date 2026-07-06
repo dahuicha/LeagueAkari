@@ -51,11 +51,7 @@
 import AkariLogo from '@renderer-shared/assets/icon/AkariLogo.vue'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
-import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
-import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
 import { WindowManagerRenderer } from '@renderer-shared/shards/window-manager'
-import { ToolFilled as ToolFilledIcon } from '@vicons/antd'
-import { AiStatus as AiStatusIcon } from '@vicons/carbon'
 import {
   AnimalRabbit28Filled as AnimalRabbit28FilledIcon,
   Games24Filled as Games24FilledIcon
@@ -82,9 +78,7 @@ import SidebarMenu from './SidebarMenu.vue'
 const { t } = useTranslation()
 
 const as = useAppCommonStore()
-const ogs = useOngoingGameStore()
 const mui = useMainWindowUiStore()
-const lcs = useLeagueClientStore()
 const wm = useInstance(WindowManagerRenderer)
 const sidebarEl = useTemplateRef('app-sidebar')
 
@@ -105,11 +99,6 @@ const renderIcon = (icon: ComponentC) => {
 
 const router = useRouter()
 const route = useRoute()
-
-const shouldShowOngoingGameBadge = ref(false)
-const isInCombatPhase = computed(() => {
-  return ogs.queryStage.phase !== 'unavailable' && ogs.queryStage.phase !== 'lobby'
-})
 
 const toggleCollapse = () => {
   mui.frontendSettings.sidebarCollapsed = !mui.frontendSettings.sidebarCollapsed
@@ -157,41 +146,18 @@ watch(
   { immediate: true, flush: 'post' }
 )
 
-watch(
-  () => isInCombatPhase.value,
-  (yes) => {
-    if (yes && currentMenu.value !== 'ongoing-game') {
-      shouldShowOngoingGameBadge.value = true
-    } else {
-      shouldShowOngoingGameBadge.value = false
-    }
-  }
-)
-
-const currentMenu = ref('match-history')
+const currentMenu = ref('hextech-guide')
 const menu = computed(() => {
   return [
+    {
+      key: 'hextech-guide',
+      icon: renderIcon(Games24FilledIcon),
+      name: '海克斯攻略'
+    },
     {
       key: 'player-tabs',
       icon: renderIcon(AnalyticsRoundIcon),
       name: t('navigation.sidebar.menu.match-history')
-    },
-    {
-      key: 'ongoing-game',
-      icon: renderIcon(Games24FilledIcon),
-      name: t('navigation.sidebar.menu.ongoing-game'),
-      inProgress: shouldShowOngoingGameBadge.value,
-      isDisabled: !lcs.isConnected
-    },
-    {
-      key: 'automation',
-      icon: renderIcon(AiStatusIcon),
-      name: t('navigation.sidebar.menu.automation')
-    },
-    {
-      key: 'toolkit',
-      icon: renderIcon(ToolFilledIcon),
-      name: t('navigation.sidebar.menu.toolkit')
     },
     {
       key: 'test',
@@ -212,20 +178,7 @@ const handleMenuChange = async (val: string | undefined) => {
 
 watchEffect(() => {
   currentMenu.value = route.name as string
-
-  if (route.name === 'ongoing-game') {
-    shouldShowOngoingGameBadge.value = false
-  }
 })
-
-watch(
-  () => lcs.isConnected,
-  (isConnected) => {
-    if (!isConnected && route.name === 'ongoing-game') {
-      router.replace({ name: 'player-tabs' })
-    }
-  }
-)
 </script>
 
 <style scoped>

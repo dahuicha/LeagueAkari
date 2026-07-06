@@ -10,20 +10,9 @@ import {
   type WindowManagerRendererContext
 } from './context'
 import { useWindowManagerStore } from './store'
-import {
-  AkariAuxWindow,
-  AkariCdTimerWindow,
-  AkariMainWindow,
-  AkariOngoingGameWindow,
-  AkariOpggWindow
-} from './windows'
+import { AkariCdTimerWindow, AkariMainWindow } from './windows'
 
-export {
-  AkariCdTimerWindow,
-  AkariOngoingGameWindow,
-  AkariOpggWindow,
-  type WindowManagerRendererContext
-}
+export { AkariCdTimerWindow, type WindowManagerRendererContext }
 
 @Shard(WindowManagerRenderer.id)
 export class WindowManagerRenderer implements IAkariShardInitDispose {
@@ -32,9 +21,6 @@ export class WindowManagerRenderer implements IAkariShardInitDispose {
   private context: WindowManagerRendererContext
 
   public mainWindow: AkariMainWindow
-  public auxWindow: AkariAuxWindow
-  public opggWindow: AkariOpggWindow
-  public ongoingGameWindow: AkariOngoingGameWindow
   public cdTimerWindow: AkariCdTimerWindow
 
   constructor(
@@ -50,9 +36,6 @@ export class WindowManagerRenderer implements IAkariShardInitDispose {
     }
 
     this.mainWindow = new AkariMainWindow(this.context)
-    this.auxWindow = new AkariAuxWindow(this.context)
-    this.opggWindow = new AkariOpggWindow(this.context)
-    this.ongoingGameWindow = new AkariOngoingGameWindow(this.context)
     this.cdTimerWindow = new AkariCdTimerWindow(this.context)
   }
 
@@ -62,9 +45,6 @@ export class WindowManagerRenderer implements IAkariShardInitDispose {
     await this.context.pm.sync(MAIN_SHARD_NAMESPACE, 'settings', store.settings)
 
     await this.mainWindow.onInit()
-    await this.auxWindow.onInit()
-    await this.opggWindow.onInit()
-    await this.ongoingGameWindow.onInit()
     await this.cdTimerWindow.onInit()
   }
 

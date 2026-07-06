@@ -5,7 +5,7 @@ import { SetupInAppScopeRenderer } from '@renderer-shared/shards/setup-in-app-sc
 import { Dep, IAkariShardInitDispose, Shard } from '@shared/akari-shard'
 import { computed } from 'vue'
 
-import { watchAutoRouteWhenGameStarts } from './auto-route-watcher'
+import { watchAutoRouteToHextechGuide } from './auto-route-watcher'
 import { BackgroundSkinService } from './background-skin-service'
 import { MAIN_WINDOW_UI_RENDERER_NAMESPACE, type MainWindowUiRendererContext } from './context'
 import { watchProfileSkinBackground } from './profile-background-watcher'
@@ -39,7 +39,7 @@ export class MainWindowUiRenderer implements IAkariShardInitDispose {
     await syncMainWindowUiSettings(this._context)
     this._setupInAppScope.addSetupFn(() => {
       watchProfileSkinBackground(this._backgroundSkinService)
-      watchAutoRouteWhenGameStarts()
+      watchAutoRouteToHextechGuide()
     })
   }
 

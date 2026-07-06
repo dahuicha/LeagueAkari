@@ -11,11 +11,6 @@ export class TrayMenuController {
   private _contextMenu: Menu | null = null
 
   mainWindowDevTrayItem!: MenuItem
-  auxWindowTrayItem!: MenuItem
-  auxWindowDevTrayItem!: MenuItem
-  opggWindowTrayItem!: MenuItem
-  opggWindowDevTrayItem!: MenuItem
-  ongoingGameWindowDevTrayItem!: MenuItem
   cdTimerWindowDevTrayItem!: MenuItem
   quitTrayItem!: MenuItem
   adjustAllWindowPositionsTrayItem!: MenuItem
@@ -26,46 +21,10 @@ export class TrayMenuController {
     const { ipc, windowManager } = this.context
     this._trayIcon = new Tray(this._createTrayIcon())
 
-    this.auxWindowTrayItem = new MenuItem({
-      label: i18next.t('tray.auxWindow'),
-      type: 'normal',
-      click: () => windowManager.auxWindow.showOrRestore(),
-      enabled: windowManager.auxWindow.settings.enabled
-    })
-
-    this.auxWindowDevTrayItem = new MenuItem({
-      id: 'aux-window-dev',
-      label: i18next.t('tray.dev.toggleAuxWindowDevtools'),
-      type: 'normal',
-      click: () => windowManager.auxWindow.toggleDevtools(),
-      enabled: windowManager.auxWindow.settings.enabled
-    })
-
     this.mainWindowDevTrayItem = new MenuItem({
       label: i18next.t('tray.dev.toggleMainWindowDevtools'),
       type: 'normal',
       click: () => windowManager.mainWindow.toggleDevtools()
-    })
-
-    this.opggWindowTrayItem = new MenuItem({
-      label: i18next.t('tray.opggWindow'),
-      type: 'normal',
-      click: () => windowManager.opggWindow.showOrRestore(),
-      enabled: windowManager.opggWindow.settings.enabled
-    })
-
-    this.opggWindowDevTrayItem = new MenuItem({
-      label: i18next.t('tray.dev.toggleOpggWindowDevtools'),
-      type: 'normal',
-      click: () => windowManager.opggWindow.toggleDevtools(),
-      enabled: windowManager.opggWindow.settings.enabled
-    })
-
-    this.ongoingGameWindowDevTrayItem = new MenuItem({
-      label: i18next.t('tray.dev.toggleOngoingGameWindowDevtools'),
-      type: 'normal',
-      click: () => windowManager.ongoingGameWindow?.toggleDevtools(),
-      enabled: windowManager.ongoingGameWindow.settings.enabled
     })
 
     this.cdTimerWindowDevTrayItem = new MenuItem({
@@ -80,9 +39,6 @@ export class TrayMenuController {
       type: 'normal',
       click: () => {
         windowManager.mainWindow.repositionWindowIfInvisible()
-        windowManager.auxWindow.repositionWindowIfInvisible()
-        windowManager.opggWindow.repositionWindowIfInvisible()
-        windowManager.ongoingGameWindow.repositionWindowIfInvisible()
         windowManager.cdTimerWindow.repositionWindowIfInvisible()
       }
     })
@@ -107,9 +63,6 @@ export class TrayMenuController {
         type: 'submenu',
         submenu: Menu.buildFromTemplate([
           this.mainWindowDevTrayItem,
-          this.auxWindowDevTrayItem,
-          this.opggWindowDevTrayItem,
-          this.ongoingGameWindowDevTrayItem,
           this.cdTimerWindowDevTrayItem,
           {
             type: 'separator'
@@ -120,8 +73,6 @@ export class TrayMenuController {
       {
         type: 'separator'
       },
-      this.auxWindowTrayItem,
-      this.opggWindowTrayItem,
       this.quitTrayItem
     ])
 

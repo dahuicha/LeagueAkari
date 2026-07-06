@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "mvp-2026.07.06",
+  "mode": "hex-aram",
+  "currentPatch": "mvp-2026.07",
+  "updatedAt": "2026-07-06T00:00:00.000Z",
+  "champions": {
+    "url": "champions.json",
+    "checksum": "sha256:425c60517b3a88107bce35428335393f75a5fb5ea0143dfc42b9d512eaaaebf5"
+  },
+  "patches": [
+    {
+      "patch": "mvp-2026.07",
+      "status": "current",
+      "guideBasePath": "guides/mvp-2026.07",
+      "updatedAt": "2026-07-06T00:00:00.000Z"
+    }
+  ]
+}

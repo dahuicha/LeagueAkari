@@ -58,32 +58,6 @@
       {{ t('titlebar.actions.github') }}
     </NTooltip>
 
-    <!-- aux window -->
-    <HorizontalExpand :show="aws.settings.enabled" class="h-full">
-      <NTooltip :z-index="TITLE_BAR_TOOLTIP_Z_INDEX">
-        <template #trigger>
-          <div class="common-button-outer" @click="handleShowAuxWindow">
-            <div class="common-button-inner">
-              <NIcon><Window24Filled /></NIcon>
-            </div>
-          </div>
-        </template>
-        {{ t('titlebar.actions.auxWindow') }}
-      </NTooltip>
-    </HorizontalExpand>
-
-    <!-- op.gg -->
-    <HorizontalExpand :show="ows.settings.enabled" class="h-full">
-      <NTooltip :z-index="TITLE_BAR_TOOLTIP_Z_INDEX">
-        <template #trigger>
-          <div class="common-button-outer" @click="handleShowOpggWindow">
-            <OpggIcon class="common-button-inner common-button-inner-img" />
-          </div>
-        </template>
-        {{ t('titlebar.actions.opggWindow') }}
-      </NTooltip>
-    </HorizontalExpand>
-
     <!-- theme selector -->
     <NDropdown
       trigger="click"
@@ -123,7 +97,6 @@
 </template>
 
 <script setup lang="ts">
-import OpggIcon from '@renderer-shared/assets/icon/OpggIcon.vue'
 import SpinningIcon from '@renderer-shared/assets/icon/SpinningIcon.vue'
 import HorizontalExpand from '@renderer-shared/components/HorizontalExpand.vue'
 import { useInstance } from '@renderer-shared/shards'
@@ -131,12 +104,7 @@ import { AppCommonRenderer } from '@renderer-shared/shards/app-common'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useBackgroundTasksStore } from '@renderer-shared/shards/background-tasks/store'
 import { useRemoteConfigStore } from '@renderer-shared/shards/remote-config/store'
-import { WindowManagerRenderer } from '@renderer-shared/shards/window-manager'
-import {
-  useAuxWindowStore,
-  useMainWindowStore,
-  useOpggWindowStore
-} from '@renderer-shared/shards/window-manager/store'
+import { useMainWindowStore } from '@renderer-shared/shards/window-manager/store'
 import { LEAGUE_AKARI_GITHUB } from '@shared/constants/common'
 import {
   AppThemeId,
@@ -147,7 +115,6 @@ import {
   isAppThemeSetting
 } from '@shared/types/app-theme'
 import { Checkmark, Notification } from '@vicons/carbon'
-import { Window24Filled } from '@vicons/fluent'
 import { ColorPaletteOutline, LogoGithub } from '@vicons/ionicons5'
 import { useTranslation } from 'i18next-vue'
 import { NBadge, NButton, NDropdown, NIcon, NPopover, NTag, NTooltip } from 'naive-ui'
@@ -162,12 +129,9 @@ import BackgroundTasks from '../BackgroundTasks.vue'
 const { t } = useTranslation()
 
 const mws = useMainWindowStore()
-const aws = useAuxWindowStore()
-const ows = useOpggWindowStore()
 const rcs = useRemoteConfigStore()
 const sns = useSimpleNotificationsStore()
 const as = useAppCommonStore()
-const wm = useInstance(WindowManagerRenderer)
 const sn = useInstance(SimpleNotificationsRenderer)
 const app = useInstance(AppCommonRenderer)
 
@@ -188,14 +152,6 @@ const overallProgress = computed(() => {
 })
 
 const TITLE_BAR_TOOLTIP_Z_INDEX = 75000
-
-const handleShowAuxWindow = () => {
-  wm.auxWindow.show()
-}
-
-const handleShowOpggWindow = () => {
-  wm.opggWindow.show()
-}
 
 const handleToGithub = () => {
   window.open(LEAGUE_AKARI_GITHUB, '_blank')

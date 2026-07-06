@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "mvp-2026.07.06",
+  "mode": "hex-aram",
+  "currentPatch": "mvp-2026.07",
+  "updatedAt": "2026-07-06T00:00:00.000Z",
+  "champions": [
+    {
+      "championId": 67,
+      "alias": "Vayne",
+      "name": "薇恩",
+      "title": "暗夜猎手",
+      "roles": ["marksman"],
+      "searchKeywords": ["vayne", "vn", "薇恩", "暗夜猎手"],
+      "guideStatus": "active",
+      "guideUrl": "guides/mvp-2026.07/67.json",
+      "guideChecksum": "sha256:36d546af20056b7be95daea5cc3d1a8965e9afe7fb05f8b1f9a8b607411f8c62",
+      "guideUpdatedAt": "2026-07-06T00:00:00.000Z"
+    },
+    {
+      "championId": 126,
+      "alias": "Jayce",
+      "name": "杰斯",
+      "title": "未来守护者",
+      "roles": ["fighter", "marksman"],
+      "searchKeywords": ["jayce", "杰斯", "未来守护者"],
+      "guideStatus": "missing"
+    },
+    {
+      "championId": 99,
+      "alias": "Lux",
+      "name": "拉克丝",
+      "title": "光辉女郎",
+      "roles": ["mage", "support"],
+      "searchKeywords": ["lux", "拉克丝", "光辉"],
+      "guideStatus": "missing"
+    },
+    {
+      "championId": 81,
+      "alias": "Ezreal",
+      "name": "伊泽瑞尔",
+      "title": "探险家",
+      "roles": ["marksman", "mage"],
+      "searchKeywords": ["ezreal", "ez", "伊泽瑞尔", "探险家"],
+      "guideStatus": "missing"
+    },
+    {
+      "championId": 222,
+      "alias": "Jinx",
+      "name": "金克丝",
+      "title": "暴走萝莉",
+      "roles": ["marksman"],
+      "searchKeywords": ["jinx", "金克丝", "暴走萝莉"],
+      "guideStatus": "missing"
+    }
+  ]
+}

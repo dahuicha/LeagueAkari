@@ -36,24 +36,6 @@
         </template>
         <MatchHistorySettings />
       </NTabPane>
-      <NTabPane name="ongoing-game">
-        <template #tab>
-          <div class="tab-icon-title">
-            <NIcon class="icon"><Games24FilledIcon /> </NIcon>
-            <span>{{ t('settings.ongoingGame.title') }}</span>
-          </div>
-        </template>
-        <OngoingGameSettings />
-      </NTabPane>
-      <NTabPane name="multi-window">
-        <template #tab>
-          <div class="tab-icon-title">
-            <NIcon class="icon"><WindowMultiple20RegularIcon /> </NIcon>
-            <span>{{ t('settings.multiWindow.title') }}</span>
-          </div>
-        </template>
-        <MultiWindowSettings />
-      </NTabPane>
       <NTabPane name="storage">
         <template #tab>
           <div class="tab-icon-title">
@@ -99,10 +81,8 @@ import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { ToolFilled as ToolFilledIcon } from '@vicons/antd'
 import { Debug as DebugIcon, Layers as LayersIcon } from '@vicons/carbon'
 import {
-  Games24Filled as Games24FilledIcon,
   Settings16Filled as Settings16FilledIcon,
-  Storage24Filled as Storage24FilledIcon,
-  WindowMultiple20Regular as WindowMultiple20RegularIcon
+  Storage24Filled as Storage24FilledIcon
 } from '@vicons/fluent'
 import { InfoSharp as InfoSharpIcon } from '@vicons/material'
 import { useTranslation } from 'i18next-vue'
@@ -114,8 +94,6 @@ import AppSettings from './AppSettings.vue'
 import DebugSettings from './DebugSettings.vue'
 import MatchHistorySettings from './MatchHistorySettings.vue'
 import MiscSettings from './MiscSettings.vue'
-import MultiWindowSettings from './MultiWindowSettings.vue'
-import OngoingGameSettings from './OngoingGameSettings.vue'
 import StorageSettings from './storage-settings/StorageSettings.vue'
 
 const { t } = useTranslation()

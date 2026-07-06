@@ -10,7 +10,6 @@
       <Transition name="fade">
         <KeepAlive>
           <PlayerTabsTitle v-if="$route.name === 'player-tabs'" />
-          <OngoingGameTitle v-else-if="$route.name === 'ongoing-game'" />
         </KeepAlive>
       </Transition>
     </div>
@@ -31,21 +30,18 @@
 <script setup lang="ts">
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
-import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { usePlayerTabsStore } from '@main-window/shards/player-tabs/store'
 
 import CommonButtons from './CommonButtons.vue'
-import OngoingGameTitle from './OngoingGameTitle.vue'
 import PlayerTabsTitle from './PlayerTabsTitle.vue'
 import TrafficButtons from './TrafficButtons.vue'
 
 const route = useRoute()
 
 const lcs = useLeagueClientStore()
-const ogs = useOngoingGameStore()
 const pts = usePlayerTabsStore()
 const as = useAppCommonStore()
 
@@ -54,13 +50,6 @@ const shouldShowDivider = computed(() => {
     case 'player-tabs':
       return lcs.isConnected && pts.tabs.length
 
-    case 'ongoing-game':
-      const isCsSpectateWait =
-        lcs.champSelect.session &&
-        lcs.champSelect.session.isSpectating &&
-        Object.values(ogs.teams).flat().length === 0
-
-      return ogs.queryStage.phase !== 'unavailable' && !isCsSpectateWait
     default:
       return false
   }
@@ -70,8 +59,6 @@ const shouldShowBottomBorder = computed(() => {
   switch (route.name) {
     case 'player-tabs':
       return lcs.isConnected && pts.tabs.length
-    case 'ongoing-game':
-      return ogs.queryStage.phase !== 'unavailable'
     default:
       return false
   }

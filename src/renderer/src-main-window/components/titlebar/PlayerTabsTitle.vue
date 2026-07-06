@@ -46,12 +46,6 @@
           >
             <Transition name="fade" mode="out-in">
               <NSpin v-if="tabLoadingStateMap[tab.id]" :size="12" class="tab-icon" />
-              <ChampionIcon
-                class="tab-icon"
-                v-else-if="ogs.championSelections && ogs.championSelections[tab.puuid]"
-                :stretched="false"
-                :champion-id="ogs.championSelections[tab.puuid]"
-              />
               <LcuImage
                 class="tab-icon"
                 v-else-if="tab.summoner"
@@ -126,13 +120,11 @@
 <script setup lang="tsx">
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
 import StreamerModeMaskedText from '@renderer-shared/components/StreamerModeMaskedText.vue'
-import ChampionIcon from '@renderer-shared/components/widgets/ChampionIcon.vue'
 import { useStreamerModeMaskedText } from '@renderer-shared/composables/useStreamerModeMaskedText'
 import { useInstance } from '@renderer-shared/shards'
 import { useAppCommonStore } from '@renderer-shared/shards/app-common/store'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { profileIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
-import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
 import { useSgpStore } from '@renderer-shared/shards/sgp/store'
 import { Close as CloseIcon, Search as SearchIcon } from '@vicons/carbon'
 import { CloseRound as CloseRoundIcon, RefreshRound as RefreshRoundIcon } from '@vicons/material'
@@ -150,7 +142,6 @@ const { t } = useTranslation()
 
 const pts = usePlayerTabsStore()
 const sgps = useSgpStore()
-const ogs = useOngoingGameStore()
 const lcs = useLeagueClientStore()
 const pt = useInstance(PlayerTabsRenderer)
 const as = useAppCommonStore()

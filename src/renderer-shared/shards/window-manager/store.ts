@@ -50,61 +50,6 @@ export const useMainWindowStore = defineStore('shard:window-manager-renderer/mai
   }
 })
 
-export const useAuxWindowStore = defineStore('shard:window-manager-renderer/aux-window', () => {
-  const settings = shallowReactive({
-    enabled: true,
-    autoShow: true,
-    opacity: 0.9,
-    pinned: true,
-    showSkinSelector: false
-  })
-
-  const basicWindowState = useBasicWindowStates()
-
-  return {
-    settings,
-    ...basicWindowState
-  }
-})
-
-export const useOpggWindowStore = defineStore('shard:window-manager-renderer/opgg-window', () => {
-  const settings = shallowReactive({
-    enabled: true,
-    autoShow: true,
-    opacity: 0.9,
-    pinned: true,
-    showShortcut: null as string | null
-  })
-
-  const basicWindowState = useBasicWindowStates()
-
-  return {
-    settings,
-    ...basicWindowState
-  }
-})
-
-export const useOngoingGameWindowStore = defineStore(
-  'shard:window-manager-renderer/ongoing-game-window',
-  () => {
-    const settings = shallowReactive({
-      enabled: true,
-      showShortcut: null as string | null,
-      opacity: 1,
-      pinned: true
-    })
-
-    const basicWindowState = useBasicWindowStates()
-    const fakeShow = ref(false)
-
-    return {
-      settings,
-      ...basicWindowState,
-      fakeShow
-    }
-  }
-)
-
 export const useCdTimerWindowStore = defineStore(
   'shard:window-manager-renderer/cd-timer-window',
   () => {

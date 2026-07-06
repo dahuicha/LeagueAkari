@@ -1,20 +1,24 @@
-import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
+import { useHextechGuideStore } from '@renderer-shared/shards/hextech-guide/store'
 import { computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-export function watchAutoRouteWhenGameStarts() {
+export function watchAutoRouteToHextechGuide() {
   const router = useRouter()
-  const store = useOngoingGameStore()
+  const store = useHextechGuideStore()
 
   const shouldRoute = computed(() => {
-    return store.queryStage.phase !== 'unavailable' && store.queryStage.phase !== 'lobby'
+    return (
+      store.currentContext.isHextechMode &&
+      !!store.currentContext.championId &&
+      (store.currentContext.phase === 'champ-select' || store.currentContext.phase === 'in-game')
+    )
   })
 
   watch(
     () => shouldRoute.value,
     (value) => {
-      if (value && store.settings.autoRouteWhenGameStarts) {
-        router.replace({ name: 'ongoing-game' })
+      if (value && router.currentRoute.value.name !== 'hextech-guide') {
+        router.replace({ name: 'hextech-guide' })
       }
     },
     { immediate: true }

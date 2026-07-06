@@ -281,48 +281,6 @@
                 </div>
               </div>
 
-              <div v-if="c.jungle" class="mt-2 border-t border-black/10 pt-2 dark:border-white/10">
-                <div class="mb-1 flex items-center justify-between gap-3">
-                  <div class="font-semibold text-gray-800 dark:text-gray-100">
-                    {{ t('ongoingGame.junglePathing.title') }} ·
-                    {{
-                      t('ongoingGame.junglePathing.gamesAnalyzed', {
-                        count: c.jungle.gamesAnalyzed
-                      })
-                    }}
-                  </div>
-                  <div class="tabular-nums" :class="topsideTextColor(c.jungle)">
-                    {{ topsideTextTrigger(t, c.jungle) }}
-                  </div>
-                </div>
-                <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-                  <div class="rounded bg-indigo-500/8 px-2 py-1">
-                    <div class="text-gray-500 dark:text-gray-400">
-                      {{ t('playerTabs.summary.level3Short') }}
-                    </div>
-                    <div class="text-gray-900 tabular-nums dark:text-white">
-                      {{ c.jungle.earlyGank.level3GankCount }}/{{ c.jungle.gamesAnalyzed }}
-                    </div>
-                  </div>
-                  <div class="rounded bg-indigo-500/8 px-2 py-1">
-                    <div class="text-gray-500 dark:text-gray-400">
-                      {{ t('playerTabs.summary.level4Short') }}
-                    </div>
-                    <div class="text-gray-900 tabular-nums dark:text-white">
-                      {{ c.jungle.earlyGank.level4GankCount }}/{{ c.jungle.gamesAnalyzed }}
-                    </div>
-                  </div>
-                  <div class="rounded bg-indigo-500/8 px-2 py-1">
-                    <div class="text-gray-500 dark:text-gray-400">
-                      {{ t('ongoingGame.junglePathing.firstDragonRateLabel') }}
-                    </div>
-                    <div class="text-gray-900 tabular-nums dark:text-white">
-                      {{ formatPercent(c.jungle.objectives.firstDragonRate) }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               <div class="mt-2 border-t border-black/10 pt-2 dark:border-white/10">
                 <NButton
                   block
@@ -356,18 +314,15 @@
 import { AkariScorePopover } from '@renderer-shared/components/akari-score'
 import LcuImage from '@renderer-shared/components/LcuImage.vue'
 import LeagueAkariSpan from '@renderer-shared/components/LeagueAkariSpan.vue'
-import {
-  topsideTextColor,
-  topsideTextTrigger
-} from '@renderer-shared/components/ongoing-game-panel/widgets/player-info-card/jungle-pathing-info/preference'
 import { useLeagueClientStore } from '@renderer-shared/shards/league-client/store'
 import { championIconUri } from '@renderer-shared/shards/league-client/game-data-assets'
-import { useOngoingGameStore } from '@renderer-shared/shards/ongoing-game/store'
 import type { AggregatedChampionAnalysis } from '@shared/data-adapter/analysis/player'
 import { ManageSearchFilled as ManageSearchFilledIcon } from '@vicons/material'
 import { useTranslation } from 'i18next-vue'
 import { NButton, NIcon, NPopover } from 'naive-ui'
 import { computed } from 'vue'
+
+import { usePlayerTabsStore } from '@main-window/shards/player-tabs/store'
 
 import {
   createInitParamCollectFilterState,
@@ -382,7 +337,7 @@ const FREQUENT_USE_CHAMPION_THRESHOLD = 1
 
 const { t } = useTranslation()
 const lcs = useLeagueClientStore()
-const ogs = useOngoingGameStore()
+const pts = usePlayerTabsStore()
 
 const { page, analysis: analysis, collectMatchHistory, isLoading } = useMatchHistory()
 const { puuid, sgpServerId } = usePlayerTab()
@@ -443,7 +398,7 @@ const getWinRateTextClass = (winRate: number) => {
 const collectChampionMatches = (championId: number) => {
   const initParams = {
     collectByChampionId: championId,
-    expectedCount: ogs.settings.matchHistoryLoadCount
+    expectedCount: pts.frontendSettings.loadCount
   }
   const filterState = createInitParamCollectFilterState(initParams, puuid.value)
 

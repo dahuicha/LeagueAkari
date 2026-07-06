@@ -4,22 +4,17 @@ import { initAppLogger } from '@main/logger'
 import { isElevated } from '@main/native'
 import { AkariProtocolMain } from '@main/shards/akari-protocol'
 import { AppCommonMain } from '@main/shards/app-common'
-import { AutoChampionConfigMain } from '@main/shards/auto-champ-config'
-import { AutoGameflowMain } from '@main/shards/auto-gameflow'
-import { AutoMiscMain } from '@main/shards/auto-misc'
-import { AutoSelectMain } from '@main/shards/auto-select'
 import { ClientInstallationMain } from '@main/shards/client-installation'
 import { ConfigMigrateMain } from '@main/shards/config-migrate'
 import { ExtraAssetsMain } from '@main/shards/extra-assets'
 import { GameClientMain } from '@main/shards/game-client'
-import { InGameSendMain } from '@main/shards/in-game-send'
+import { HextechGuideMain } from '@main/shards/hextech-guide'
 import { AkariIpcMain } from '@main/shards/ipc'
 import { KeyboardShortcutsMain } from '@main/shards/keyboard-shortcuts'
 import { LeagueClientMain } from '@main/shards/league-client'
 import { LeagueClientUxMain } from '@main/shards/league-client-ux'
 import { LoggerFactoryMain } from '@main/shards/logger-factory'
 import { MobxUtilsMain } from '@main/shards/mobx-utils'
-import { OngoingGameMain } from '@main/shards/ongoing-game'
 import { RemoteConfigMain } from '@main/shards/remote-config'
 import { RendererDebugMain } from '@main/shards/renderer-debug'
 import { RespawnTimerMain } from '@main/shards/respawn-timer'
@@ -319,12 +314,7 @@ export function bootstrap() {
     manager.use(SelfUpdateMain)
 
     // functional shards
-    manager.use(AutoChampionConfigMain)
-    manager.use(AutoGameflowMain)
-    manager.use(AutoMiscMain)
-    manager.use(AutoSelectMain)
-    manager.use(InGameSendMain)
-    manager.use(OngoingGameMain)
+    manager.use(HextechGuideMain)
     manager.use(RemoteConfigMain)
     manager.use(RespawnTimerMain)
     manager.use(SavedPlayerMain)

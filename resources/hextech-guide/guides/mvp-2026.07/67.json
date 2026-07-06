@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "guideId": "vayne-hextech-mvp-on-hit",
+  "championId": 67,
+  "championAlias": "Vayne",
+  "championName": "薇恩",
+  "mode": "hex-aram",
+  "patch": "mvp-2026.07",
+  "updatedAt": "2026-07-06T00:00:00.000Z",
+  "status": "active",
+  "source": "manual",
+  "confidence": "medium",
+  "primaryBuildId": "on-hit-three-ring",
+  "builds": [
+    {
+      "buildId": "on-hit-three-ring",
+      "tier": "S",
+      "title": "高频攻击特效三环流",
+      "summary": "围绕高攻速、额外攻击次数和命中特效叠加，快速触发 W 三环。",
+      "oneLine": "先拿攻速/额外攻击触发类海克斯，再用一到两件防装补容错。",
+      "playstyle": [
+        "前中期用射程和隐身规避第一波集火",
+        "优先打能稳定输出的前排，不强行追后排",
+        "成型后靠连续普攻快速压低坦克血线"
+      ],
+      "warnings": [
+        "薇恩在该模式中仇恨值很高，纯输出出装容易被集火秒掉。",
+        "对面控制和爆发多时，第三件前后就要补水银、抗性或护盾。"
+      ],
+      "tags": ["攻速", "命中特效", "持续输出", "收割"],
+      "augments": {
+        "required": [{ "name": "双刀流", "note": "核心；额外攻击次数直接提高三环触发频率" }],
+        "preferred": [
+          { "name": "连发击键", "note": "提升连续普攻节奏" },
+          { "name": "双发快射", "note": "满暴击收益接近双刀流" }
+        ],
+        "alternatives": [
+          { "name": "全能吸血", "note": "提升持续作战和残局能力" },
+          { "name": "移速类强化", "note": "帮助风筝和拉开爆发窗口" }
+        ],
+        "traps": [{ "name": "纯爆发法术类强化", "note": "不放大薇恩主输出链路" }]
+      },
+      "items": {
+        "core": [
+          { "id": 3124, "name": "鬼索的狂暴之刃", "note": "最大化命中特效触发" },
+          { "id": 3153, "name": "破败王者之刃", "note": "百分比伤害和吸血" },
+          { "id": 3006, "name": "狂战士胫甲", "note": "前期攻速曲线" },
+          { "id": 3091, "name": "智慧末刃", "note": "对 AP/混伤阵容提高容错" }
+        ],
+        "situational": [
+          { "id": 3085, "name": "卢安娜的飓风", "note": "多前排或需要清线时补" },
+          { "id": 3072, "name": "饮血剑", "note": "高额护盾与吸血" },
+          { "id": 3036, "name": "多米尼克领主的致意", "note": "对高护甲阵容补穿透" }
+        ]
+      },
+      "matchupTips": {
+        "burstEnemy": "对面刺客/爆发多时，第三件前后优先补防御和净化手段。",
+        "tankEnemy": "多前排局不要急着切后排，持续点前排更容易滚起三环收益。",
+        "pokeEnemy": "被长手消耗压制时，先补续航和移速，等队友开到再进入输出窗口。"
+      }
+    }
+  ]
+}

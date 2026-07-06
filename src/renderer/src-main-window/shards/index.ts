@@ -1,20 +1,15 @@
 import { createManager } from '@renderer-shared/shards'
 import { AkariProtocolRenderer } from '@renderer-shared/shards/akari-protocol'
 import { AppCommonRenderer } from '@renderer-shared/shards/app-common'
-import { AutoChampConfigRenderer } from '@renderer-shared/shards/auto-champ-config'
-import { AutoGameflowRenderer } from '@renderer-shared/shards/auto-gameflow'
-import { AutoMiscRenderer } from '@renderer-shared/shards/auto-misc'
-import { AutoSelectRenderer } from '@renderer-shared/shards/auto-select'
 import { ClientInstallationRenderer } from '@renderer-shared/shards/client-installation'
 import { ExtraAssetsRenderer } from '@renderer-shared/shards/extra-assets'
 import { GameClientRenderer } from '@renderer-shared/shards/game-client'
-import { InGameSendRenderer } from '@renderer-shared/shards/in-game-send'
+import { HextechGuideRenderer } from '@renderer-shared/shards/hextech-guide'
 import { AkariIpcRenderer } from '@renderer-shared/shards/ipc'
 import { KeyboardShortcutsRenderer } from '@renderer-shared/shards/keyboard-shortcut'
 import { LeagueClientRenderer } from '@renderer-shared/shards/league-client'
 import { LeagueClientUxRenderer } from '@renderer-shared/shards/league-client-ux'
 import { LoggerRenderer } from '@renderer-shared/shards/logger'
-import { OngoingGameRenderer } from '@renderer-shared/shards/ongoing-game'
 import { PiniaMobxUtilsRenderer } from '@renderer-shared/shards/pinia-mobx-utils'
 import { RemoteConfigRenderer } from '@renderer-shared/shards/remote-config'
 import { RendererDebugRenderer } from '@renderer-shared/shards/renderer-debug'
@@ -39,14 +34,10 @@ const manager = createManager()
 manager.use(AkariIpcRenderer)
 manager.use(AkariProtocolRenderer)
 manager.use(AppCommonRenderer)
-manager.use(AutoChampConfigRenderer)
-manager.use(AutoGameflowRenderer)
-manager.use(AutoSelectRenderer)
-manager.use(AutoMiscRenderer)
 manager.use(ClientInstallationRenderer)
 manager.use(ExtraAssetsRenderer)
 manager.use(GameClientRenderer)
-manager.use(InGameSendRenderer)
+manager.use(HextechGuideRenderer)
 manager.use(KeyboardShortcutsRenderer)
 manager.use(LeagueClientPeekRenderer)
 manager.use(LeagueClientRenderer)
@@ -54,7 +45,6 @@ manager.use(LeagueClientUxRenderer)
 manager.use(LoggerRenderer)
 manager.use(MainWindowUiRenderer)
 manager.use(PlayerTabsRenderer)
-manager.use(OngoingGameRenderer)
 manager.use(PiniaMobxUtilsRenderer)
 manager.use(RendererDebugRenderer)
 manager.use(RemoteConfigRenderer)

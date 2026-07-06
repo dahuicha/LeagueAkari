@@ -51,20 +51,8 @@ export class RendererLinkProtocol {
         windowManager.mainWindow.window?.webContents.executeJavaScript(code)
         break
 
-      case 'aux-window':
-        windowManager.auxWindow.window?.webContents.executeJavaScript(code)
-        break
-
       case 'cd-timer-window':
         windowManager.cdTimerWindow.window?.webContents.executeJavaScript(code)
-        break
-
-      case 'ongoing-game-window':
-        windowManager.ongoingGameWindow.window?.webContents.executeJavaScript(code)
-        break
-
-      case 'opgg-window':
-        windowManager.opggWindow.window?.webContents.executeJavaScript(code)
         break
     }
   }
